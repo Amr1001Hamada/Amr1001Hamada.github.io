@@ -89,6 +89,20 @@ author_profile: false
     </div>
   </section>
 
+  <section class="research-section notebook-preview notebook-preview--ar" aria-labelledby="ar-notebook-preview-title">
+    <div>
+      <h2 id="ar-notebook-preview-title">من دفتر ملاحظاتي</h2>
+      <p>مقتطفات من ملاحظاتي الدراسية بخط اليد في فيزياء البلازما وعلوم الفضاء. كنت أستخدم الرسم لفهم المجالات المغناطيسية والرياح الشمسية وبعض المسائل الهندسية قبل الانتقال إلى المعادلات.</p>
+      <a class="notebook-see-more" href="/ar/notebook/">تصفّح الرسومات الأصلية</a>
+    </div>
+    <figure>
+      <a href="/ar/notebook/" aria-label="فتح معرض ملاحظاتي الدراسية">
+        <img src="/images/notebook/notebook-collage.webp" width="2048" height="1814" loading="lazy" alt="صورة مجمعة لرسومات يدوية من ملاحظات دراسة فيزياء البلازما وعلوم الفضاء">
+      </a>
+      <figcaption>رسومات من دفاتري الدراسية، وليست أشكالًا علمية منشورة.</figcaption>
+    </figure>
+  </section>
+
   <footer class="research-contact">
     <h2>للتواصل</h2>
     <p><a href="mailto:ahamada@nso.edu" dir="ltr">ahamada@nso.edu</a> · <a href="https://orcid.org/0000-0002-8900-8011" target="_blank" rel="noopener noreferrer" lang="en">ORCID</a> · <a href="https://github.com/Amr1001Hamada" target="_blank" rel="noopener noreferrer" lang="en">GitHub</a></p>
