@@ -87,7 +87,7 @@ author_profile: false
     <p><a href="https://amr1001hamada.github.io/alkusuf/" target="_blank" rel="noopener noreferrer">زيارة موقع «الكسوف» التفاعلي</a></p>
   </div>
   <figure class="ah-evidence__photo">
-    <a href="https://amr1001hamada.github.io/alkusuf/" target="_blank" rel="noopener noreferrer" aria-label="فتح الموقع التفاعلي المصاحب لكتاب الكسوف">
+    <a href="/images/highlights/alkusuf-companion-screenshot.webp" target="_blank" rel="noopener noreferrer" aria-label="فتح الموقع التفاعلي المصاحب لكتاب الكسوف">
       <img src="/images/highlights/alkusuf-companion-screenshot.webp" alt="لقطة شاشة لموقع الكسوف العربي تعرض عنوان رحلة عبر الظل والنور وغلاف الكتاب" loading="lazy" width="950" height="2048">
     </a>
     <figcaption>صورة من الموقع التفاعلي المصاحب للكتاب.</figcaption>
