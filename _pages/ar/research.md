@@ -52,5 +52,32 @@ author_profile: false
 
 [التدريس والإشراف](/ar/teaching/).
 
+
+## مقالات عن الأبحاث
+
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>من الكشف إلى رسم المجال المغناطيسي — 2026</h3>
+    <p>كتبت عن محاولات استنتاج المجال المغناطيسي للجانب البعيد من الشمس، وكيف نقارن هذه النتائج بأرصاد المركبات الفضائية.</p>
+    <p><a href="https://scostep.org/wp-content/uploads/2026/10/SCOSTEP_COURSE_Newsletter_vol.49_high_reso.pdf" target="_blank" rel="noopener noreferrer">قراءة المقال في النشرة (PDF)</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/scostep-course-2026.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض الصفحة المصوّرة من النشرة"><img src="/images/highlights/scostep-course-2026.webp" alt="من الكشف إلى رسم المجال المغناطيسي — 2026 — صفحة المقال من نشرة SCOSTEP" loading="lazy"></a>
+    <figcaption>SCOSTEP/COURSE، العدد 49.</figcaption>
+  </figure>
+</article>
+
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>بيانات المناطق النشطة في الجانب البعيد — 2025</h3>
+    <p>مقال عن إعداد مجموعة بيانات تجمع رصد الأشعة فوق البنفسجية والقياسات الزلزالية الشمسية، واستخداماتها في أبحاث الطقس الفضائي.</p>
+    <p><a href="https://scostep.org/wp-content/uploads/2025/04/SCOSTEP_PRESTO_Newsletter_Vol43_high_reso.pdf" target="_blank" rel="noopener noreferrer">قراءة المقال في النشرة (PDF)</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/scostep-presto-2025.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض الصفحة المصوّرة من النشرة"><img src="/images/highlights/scostep-presto-2025.webp" alt="بيانات المناطق النشطة في الجانب البعيد — 2025 — صفحة المقال من نشرة SCOSTEP" loading="lazy"></a>
+    <figcaption>SCOSTEP/PRESTO، العدد 43.</figcaption>
+  </figure>
+</article>
+
 <p class="research-page-tail"><a href="/ar/">الرئيسية</a> · <a href="mailto:ahamada@nso.edu">البريد الأكاديمي</a></p>
 </div>
