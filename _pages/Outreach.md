@@ -42,12 +42,13 @@ Article in the **SCOSTEP/PRESTO Newsletter, Volume 43 (2025)**.
 <article class="ah-evidence">
   <div class="ah-evidence__text">
     <h3>From the Sun to Earth — an Arabic introduction to space weather</h3>
-    <p>I prepared an Arabic-language scientific review introducing the Sun, solar wind, and space-weather effects. This is its cover, not an announcement of a published book.</p>
+    <p>I wrote an Arabic-language introductory book on the Sun, solar wind, and space weather, including their effects on satellites, communications, and infrastructure. The first version is openly available on Zenodo (2025).</p>
+    <p><a href="https://zenodo.org/records/15992144" target="_blank" rel="noopener noreferrer">Read or download the book on Zenodo</a> · <a href="https://doi.org/10.5281/zenodo.15992144" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.15992144</a></p>
     
   </div>
   <figure class="ah-evidence__photo">
     <a href="/images/highlights/arabic-space-weather-review.webp" target="_blank" rel="noopener noreferrer" aria-label="Open a full-size view of this image">
-      <img src="/images/highlights/arabic-space-weather-review.webp" alt="From the Sun to Earth — an Arabic introduction to space weather — Cover of the Arabic scientific review." loading="lazy">
+      <img src="/images/highlights/arabic-space-weather-review.webp" alt="From the Sun to Earth — an Arabic introduction to space weather — Cover of the Arabic-language book available on Zenodo." loading="lazy">
     </a>
     <figcaption>Cover of the Arabic scientific review.</figcaption>
   </figure>
@@ -55,7 +56,20 @@ Article in the **SCOSTEP/PRESTO Newsletter, Volume 43 (2025)**.
 
 ## Arabic-language eclipse education
 
-I am preparing **الكسوف (*Al-Kusouf / The Eclipse*)**, an illustrated Arabic science book about solar eclipses, including an observing guide for the total solar eclipse of **2 August 2027**. **The manuscript is in preparation**, not a published book.
+<article class="ah-evidence ah-evidence--eclipse">
+  <div class="ah-evidence__text">
+    <h3>الكسوف (*Al-Kusouf / The Eclipse*)</h3>
+    <p>I am preparing an illustrated Arabic-language book about solar eclipses, including observing guidance for the total solar eclipse of <strong>2 August 2027</strong>. The manuscript is still in preparation and has not been published.</p>
+    <p>Its interactive companion website includes eclipse maps, visual material, and safe-observing information.</p>
+    <p><a href="https://amr1001hamada.github.io/alkusuf/" target="_blank" rel="noopener noreferrer">Explore the Al-Kusouf companion website</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="https://amr1001hamada.github.io/alkusuf/" target="_blank" rel="noopener noreferrer" aria-label="Open the eclipse book companion website">
+      <img src="/images/highlights/alkusuf-companion-screenshot.webp" alt="Screenshot of the Arabic eclipse companion website showing the title and book-cover artwork" loading="lazy" width="950" height="2048">
+    </a>
+    <figcaption>Screenshot of the interactive book companion website.</figcaption>
+  </figure>
+</article>
 
 ## Public talks
 
