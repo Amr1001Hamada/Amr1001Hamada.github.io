@@ -32,17 +32,33 @@ author_profile: false
 
 ## مقالات علمية
 
-**أكتوبر 2026 — SCOSTEP/COURSE، العدد 49**
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>أكتوبر 2026 — SCOSTEP/COURSE، العدد 49</h3>
+    <p>مقال بعنوان <em lang="en" dir="ltr">Beyond Detection: Mapping the Magnetic Field of the Sun’s Far Side</em>، يتناول التطور من الكشف عن المناطق النشطة إلى محاولة استنتاج معلومات عن مجالها المغناطيسي.</p>
+    <p><a href="https://scostep.org/wp-content/uploads/2026/10/SCOSTEP_COURSE_Newsletter_vol.49_high_reso.pdf" target="_blank" rel="noopener noreferrer">قراءة النشرة (PDF)</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/scostep-course-2026.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض صورة مقالة SCOSTEP/COURSE لعام 2026 بالحجم الكامل">
+      <img src="/images/highlights/scostep-course-2026.webp" alt="صفحة مقالة Beyond Detection من نشرة SCOSTEP/COURSE، العدد 49 لعام 2026" loading="lazy">
+    </a>
+    <figcaption>SCOSTEP/COURSE · 2026</figcaption>
+  </figure>
+</article>
 
-مقال بعنوان *Beyond Detection: Mapping the Magnetic Field of the Sun’s Far Side*، يتناول التطور من الكشف عن المناطق النشطة إلى محاولة استنتاج معلومات عن مجالها المغناطيسي.
-
-[قراءة النشرة (PDF)](https://scostep.org/wp-content/uploads/2026/10/SCOSTEP_COURSE_Newsletter_vol.49_high_reso.pdf).
-
-**2025 — SCOSTEP/PRESTO، العدد 43**
-
-مقال بعنوان *Far-Side Solar Active Regions: A New Data Set for Enhanced Space Weather Forecasting*، عن بيانات المناطق النشطة على الجانب البعيد وتطبيقاتها البحثية.
-
-[قراءة النشرة (PDF)](https://scostep.org/wp-content/uploads/2025/04/SCOSTEP_PRESTO_Newsletter_Vol43_high_reso.pdf).
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>2025 — SCOSTEP/PRESTO، العدد 43</h3>
+    <p>مقال بعنوان <em lang="en" dir="ltr">Far-Side Solar Active Regions: A New Data Set for Enhanced Space Weather Forecasting</em>، عن بيانات المناطق النشطة على الجانب البعيد وتطبيقاتها البحثية.</p>
+    <p><a href="https://scostep.org/wp-content/uploads/2025/04/SCOSTEP_PRESTO_Newsletter_Vol43_high_reso.pdf" target="_blank" rel="noopener noreferrer">قراءة النشرة (PDF)</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/scostep-presto-2025.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض صورة مقالة SCOSTEP/PRESTO لعام 2025 بالحجم الكامل">
+      <img src="/images/highlights/scostep-presto-2025.webp" alt="صفحة مقالة Far-Side Solar Active Regions من نشرة SCOSTEP/PRESTO، العدد 43 لعام 2025" loading="lazy">
+    </a>
+    <figcaption>SCOSTEP/PRESTO · 2025</figcaption>
+  </figure>
+</article>
 
 ## الكتابة العلمية بالعربية
 

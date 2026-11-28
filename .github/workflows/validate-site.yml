@@ -115,7 +115,7 @@ jobs:
               ('research/index.html',names[2:4]),
               ('ar/research/index.html',names[2:4]),
               ('outreach/index.html',(names[0],names[1],names[4])),
-              ('ar/outreach/index.html',(names[0],names[1],names[4]))
+              ('ar/outreach/index.html',(names[0],names[1],names[4],names[2],names[3]))
           ):
               html=(root/route).read_text(encoding='utf-8')
               for n in expected:
