@@ -97,7 +97,7 @@ jobs:
           print(f'PASS: {len(pages)} Arabic pages, RTL, bilingual navigation, Markdown, CSS')
           PY
 
-      - name: Validate five original research and outreach images
+      - name: Validate original research, space-weather book and eclipse companion images
         shell: bash
         run: |
           python3 - <<'PY'
@@ -105,7 +105,8 @@ jobs:
           root=Path('_site')
           images=root/'images'/'highlights'
           names=('arabic-space-weather-review','arab-union-solar-lecture',
-                 'scostep-presto-2025','scostep-course-2026','arab-space-weather-forum')
+                 'scostep-presto-2025','scostep-course-2026','arab-space-weather-forum',
+                 'alkusuf-companion-screenshot')
           for name in names:
               p=images/f'{name}.webp'
               assert p.exists() and p.stat().st_size>10000, f'Image missing or empty: {p}'
@@ -114,8 +115,8 @@ jobs:
           for route,expected in (
               ('research/index.html',names[2:4]),
               ('ar/research/index.html',names[2:4]),
-              ('outreach/index.html',(names[0],names[1],names[4])),
-              ('ar/outreach/index.html',(names[0],names[1],names[4],names[2],names[3]))
+              ('outreach/index.html',(names[0],names[1],names[4],names[5])),
+              ('ar/outreach/index.html',(names[0],names[1],names[4],names[2],names[3],names[5]))
           ):
               html=(root/route).read_text(encoding='utf-8')
               for n in expected:
@@ -123,7 +124,14 @@ jobs:
               assert html.count('class="ah-evidence__photo"')==len(expected),route
               assert html.count('loading="lazy"')>=len(expected),route
           css=(root/'assets/css/main.css').read_text(encoding='utf-8')
-          assert '.ah-evidence' in css, 'Evidence layout styles missing'
+          assert '.ah-evidence' in css and '.ah-evidence--eclipse' in css, 'Evidence layout styles missing'
+          for route in ('outreach/index.html','ar/outreach/index.html'):
+              html=(root/route).read_text(encoding='utf-8')
+              assert 'https://amr1001hamada.github.io/alkusuf/' in html, route
+              assert 'https://zenodo.org/records/15992144' in html, route
+              assert 'https://doi.org/10.5281/zenodo.15992144' in html, route
+              assert '/images/highlights/alkusuf-companion-screenshot.webp' in html
+          assert 'قيد الإعداد' in (root/'ar/outreach/index.html').read_text(encoding='utf-8')
           assert 'href="https://amr1001hamada.github.io/' in (root/'ar/index.html').read_text(encoding='utf-8')
           print('PASS: five real screenshots, four matching pages, lazy-load images and styles')
           PY
