@@ -47,3 +47,10 @@
   .ah-evidence {grid-template-columns:1fr;}
   .ah-evidence__photo {max-width:190px;}
 }
+
+/* Keep the long website screenshot secondary to the eclipse-book description. */
+.ah-evidence--eclipse .ah-evidence__photo img {
+  max-height:420px;
+  object-fit:cover;
+  object-position:top center;
+}
