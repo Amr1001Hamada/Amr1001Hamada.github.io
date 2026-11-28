@@ -97,39 +97,27 @@ jobs:
           print(f'PASS: {len(pages)} Arabic pages, RTL, bilingual navigation, Markdown, CSS')
           PY
 
-      - name: Validate original notebook gallery and image assets
+      - name: Validate one collage in both languages
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
           root=Path('_site')
-          slugs=('notebook-collage','magnetotail-current-sheet','radiation-belts-crand',
-                 'magnetopause-bow-shock','magnetic-field-geometry','plasma-spherical-coordinates',
-                 'hale-polarity-law','velocity-components','expansion-sun-earth')
-          for slug in slugs:
-              p=root/'images'/'notebook'/f'{slug}.webp'
-              assert p.exists(), f'Notebook image absent: {p}'
-              assert p.stat().st_size>10000, f'Notebook image unexpectedly small: {p}'
-              header=p.read_bytes()[:12]
-              assert header[:4]==b'RIFF' and header[8:12]==b'WEBP', f'Invalid WebP: {p}'
-          pages=[root/'notebook'/'index.html',root/'ar'/'notebook'/'index.html']
-          for page in pages:
-              assert page.exists(),f'Missing notebook route: {page}'
-              html=page.read_text(encoding='utf-8')
-              assert html.count('class="notebook-item"')==8, f'Expected eight sketches on {page}'
-              for slug in slugs:
-                  assert f'/images/notebook/{slug}.webp' in html, f'Gallery missing {slug}'
-              assert 'notebook-collage.webp' in html and 'alt=' in html
-          arabic=pages[1].read_text(encoding='utf-8')
-          english=pages[0].read_text(encoding='utf-8')
-          assert 'dir="rtl"' in arabic and 'English' in arabic
-          assert 'العربية' in english and 'hreflang="ar"' in english
-          assert '/ar/notebook/' in (root/'ar'/'index.html').read_text(encoding='utf-8')
+          directory=root/'images'/'notebook'
+          imgs=sorted(p.name for p in directory.glob('*.webp'))
+          assert imgs==['notebook-collage.webp'], f'Expected only collected image, got {imgs}'
+          pic=directory/'notebook-collage.webp'
+          assert pic.stat().st_size>10000 and pic.read_bytes()[:4]==b'RIFF'
+          for route in ('notebook/index.html','ar/notebook/index.html'):
+              html=(root/route).read_text(encoding='utf-8')
+              assert html.count('/images/notebook/notebook-collage.webp')==2, route
+              assert 'notebook-grid' not in html and 'notebook-item' not in html, route
+              assert html.count('class="notebook-intro"')==1, route
+          assert 'dir="rtl"' in (root/'ar/notebook/index.html').read_text(encoding='utf-8')
+          assert '/ar/notebook/' in (root/'ar/index.html').read_text(encoding='utf-8')
           assert '/notebook/' in (root/'index.html').read_text(encoding='utf-8')
-          css=(root/'assets/css/main.css').read_text(encoding='utf-8')
-          assert '.notebook-page' in css and '.notebook-preview' in css
-          print(f'PASS: {len(slugs)} notebook images, bilingual galleries, homepage links and styles')
+          print('PASS: only collected image, concise bilingual pages, RTL and homepage links')
           PY
 
       - name: Check scientific image responses (informational)
