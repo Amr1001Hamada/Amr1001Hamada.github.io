@@ -1,0 +1,51 @@
+/* Personal academic story: portrait, short narrative and a simple chronological list. */
+.about-story {
+  --about-ink:#20343d;
+  --about-subtle:#526771;
+  --about-line:#e0e7e8;
+  max-width:960px;
+  margin:0 auto;
+  padding:1.15rem clamp(1rem,3vw,2rem) 3.5rem;
+  color:var(--about-ink);
+  line-height:1.9;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+.about-story *, .about-story *::before, .about-story *::after {box-sizing:border-box;}
+.about-story :is(h1,h2,p,figure) {margin-top:0;}
+.about-story :is(h1,h2) {color:var(--about-ink);font-weight:650;letter-spacing:normal;line-height:1.45;}
+.about-story a {color:#1c6075;text-decoration:underline;text-underline-offset:3px;}
+.about-story a:focus-visible {outline:2px solid #1c6075;outline-offset:3px;}
+.about-story-head {display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:3.3rem;align-items:start;padding:1rem 0 2.6rem;border-bottom:1px solid var(--about-line);}
+.about-story-overline {font-size:.78rem!important;text-transform:none;font-weight:650;color:#637b83;margin:0 0 .7rem!important;}
+.about-story h1 {font-size:clamp(2.3rem,4.2vw,3.25rem);margin:0 0 .35rem;}
+.about-story-role {font-size:.88rem!important;color:#62757e;margin:0 0 1.5rem!important;}
+.about-story-head p:not(.about-story-overline):not(.about-story-role) {font-size:.98rem;line-height:1.92;margin:0 0 1rem;color:#364c57;}
+.about-story-photo {margin:0;}
+.about-story-photo img {display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:3px;}
+.about-story-photo figcaption {font-size:.72rem;color:#6f8188;margin-top:.5rem;line-height:1.6;}
+.about-story-section {padding:2.15rem 0;border-bottom:1px solid var(--about-line);}
+.about-story-section h2 {font-size:1.4rem;margin:0 0 1rem;}
+.about-story-section > p {max-width:78ch;color:#364c57;font-size:.97rem;line-height:1.94;margin:0 0 .95rem;}
+.about-story-journey {display:grid;gap:0;margin:1rem 0 .3rem;}
+.about-story-journey > div {display:grid;grid-template-columns:160px minmax(0,1fr);gap:1.4rem;align-items:baseline;border-top:1px solid #edf0f0;padding:.75rem 0;}
+.about-story-journey > div:last-child {border-bottom:1px solid #edf0f0;}
+.about-story-journey span {font-size:.92rem;color:#2d4d5c;font-weight:650;}
+.about-story-journey p {font-size:.91rem;color:#526771;margin:0;line-height:1.8;}
+.about-story-links {display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.25rem 0 .1rem!important;}
+.about-story-links a {font-size:.88rem;font-weight:600;}
+.about-story--ar {direction:rtl;text-align:right;font-family:"Noto Sans Arabic","IBM Plex Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;}
+.about-story--ar :is(p,h1,h2) {line-height:1.95;}
+.about-story--ar h1 {line-height:1.4;}
+.about-story--ar .about-story-journey > div {grid-template-columns:155px minmax(0,1fr);}
+@media(max-width:700px){
+  .about-story-head {grid-template-columns:minmax(0,1fr) 125px;gap:1.25rem;}
+  .about-story-journey > div, .about-story--ar .about-story-journey > div {grid-template-columns:110px minmax(0,1fr);gap:1rem;}
+  .about-story-section {padding:1.5rem 0;}
+}
+@media(max-width:460px){
+  .about-story-head {grid-template-columns:1fr;gap:.8rem;}
+  .about-story-photo {grid-row:1;width:145px;}
+  .about-story-photo figcaption {display:none;}
+  .about-story h1 {font-size:2.1rem;}
+  .about-story-journey > div, .about-story--ar .about-story-journey > div {grid-template-columns:1fr;gap:.15rem;}
+}

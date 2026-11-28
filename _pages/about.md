@@ -5,7 +5,6 @@ title: "Amr Hamada | Solar Physics"
 excerpt: "Amr Hamada is an Associate Research Scientist at the National Solar Observatory studying solar far-side activity, helioseismology, magnetic-field reconstruction, and observational datasets."
 author_profile: false
 redirect_from:
-  - /about/
   - /about.html
 ---
 
@@ -18,6 +17,7 @@ redirect_from:
       <p>I study solar activity, with a particular focus on active regions on the far side of the Sun. Much of my work uses helioseismic measurements and spacecraft observations to identify these regions and investigate their magnetic properties.</p>
       <p>My research includes automated active-region detection, estimating far-side magnetic-field distributions and polarities, and comparing inferred maps with independent observations. Understanding the uncertainties and limits of those inferences is a central part of the work.</p>
       <nav class="research-inline-links" aria-label="Academic links">
+        <a href="/about/">About me</a>
         <a href="/research/">Research</a>
         <a href="/publications/">Publications</a>
         <a href="/cv/">CV</a>
