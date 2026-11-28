@@ -97,6 +97,41 @@ jobs:
           print(f'PASS: {len(pages)} Arabic pages, RTL, bilingual navigation, Markdown, CSS')
           PY
 
+      - name: Validate original notebook gallery and image assets
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root=Path('_site')
+          slugs=('notebook-collage','magnetotail-current-sheet','radiation-belts-crand',
+                 'magnetopause-bow-shock','magnetic-field-geometry','plasma-spherical-coordinates',
+                 'hale-polarity-law','velocity-components','expansion-sun-earth')
+          for slug in slugs:
+              p=root/'images'/'notebook'/f'{slug}.webp'
+              assert p.exists(), f'Notebook image absent: {p}'
+              assert p.stat().st_size>10000, f'Notebook image unexpectedly small: {p}'
+              header=p.read_bytes()[:12]
+              assert header[:4]==b'RIFF' and header[8:12]==b'WEBP', f'Invalid WebP: {p}'
+          pages=[root/'notebook'/'index.html',root/'ar'/'notebook'/'index.html']
+          for page in pages:
+              assert page.exists(),f'Missing notebook route: {page}'
+              html=page.read_text(encoding='utf-8')
+              assert html.count('class="notebook-item"')==8, f'Expected eight sketches on {page}'
+              for slug in slugs:
+                  assert f'/images/notebook/{slug}.webp' in html, f'Gallery missing {slug}'
+              assert 'notebook-collage.webp' in html and 'alt=' in html
+          arabic=pages[1].read_text(encoding='utf-8')
+          english=pages[0].read_text(encoding='utf-8')
+          assert 'dir="rtl"' in arabic and 'English' in arabic
+          assert 'العربية' in english and 'hreflang="ar"' in english
+          assert '/ar/notebook/' in (root/'ar'/'index.html').read_text(encoding='utf-8')
+          assert '/notebook/' in (root/'index.html').read_text(encoding='utf-8')
+          css=(root/'assets/css/main.css').read_text(encoding='utf-8')
+          assert '.notebook-page' in css and '.notebook-preview' in css
+          print(f'PASS: {len(slugs)} notebook images, bilingual galleries, homepage links and styles')
+          PY
+
       - name: Check scientific image responses (informational)
         if: always()
         shell: bash
@@ -120,10 +155,13 @@ jobs:
           # Set branch CSS/image paths relative to the /ar/ preview document.
           sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#href="./images/#href="../images/#g; s#src="./images/#src="../images/#g; s#src="/images/#src="../images/#g' _site/ar/index.html
           grep -q 'href="../assets/css/main.css"' _site/ar/index.html
+          # The gallery has two nesting depths; use the branch's actual local CSS/images for screenshots.
+          sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#href="./images/#href="../images/#g; s#src="./images/#src="../images/#g; s#src="/images/#src="../images/#g' _site/notebook/index.html
+          sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="./images/#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/notebook/index.html
           # Screenshot-only override: wait-independent capture of pages with CSS intro animations.
           python3 - <<'PY'
           from pathlib import Path
-          for p in (Path('_site/index.html'), Path('_site/ar/index.html')):
+          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html')):
               html = p.read_text(encoding='utf-8')
               html = html.replace('</head>', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style></head>', 1)
               p.write_text(html, encoding='utf-8')
@@ -145,6 +183,13 @@ jobs:
             test "$(stat -c%s /tmp/arabic-mobile.png)" -ge 50000
             cp /tmp/arabic-desktop.png preview/arabic-desktop.png
             cp /tmp/arabic-mobile.png preview/arabic-mobile.png
+            NOTES_URL="file://$(pwd)/_site/ar/notebook/index.html"
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/notebook-ar-desktop.png --window-size=1440,3300 --virtual-time-budget=5000 "$NOTES_URL" >/tmp/chrome-notes-ar-desktop.log 2>&1 || { tail -20 /tmp/chrome-notes-ar-desktop.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/notebook-ar-mobile.png --window-size=430,2800 --force-device-scale-factor=1 --virtual-time-budget=5000 "$NOTES_URL" >/tmp/chrome-notes-ar-mobile.log 2>&1 || { tail -20 /tmp/chrome-notes-ar-mobile.log; exit 1; }
+            test "$(stat -c%s /tmp/notebook-ar-desktop.png)" -ge 80000
+            test "$(stat -c%s /tmp/notebook-ar-mobile.png)" -ge 50000
+            cp /tmp/notebook-ar-desktop.png preview/notebook-ar-desktop.png
+            cp /tmp/notebook-ar-mobile.png preview/notebook-ar-mobile.png
           else
             echo 'Chrome unavailable; cannot create screenshots.'
             exit 1
