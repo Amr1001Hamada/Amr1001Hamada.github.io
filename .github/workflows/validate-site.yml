@@ -97,6 +97,37 @@ jobs:
           print(f'PASS: {len(pages)} Arabic pages, RTL, bilingual navigation, Markdown, CSS')
           PY
 
+      - name: Validate five original research and outreach images
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('_site')
+          images=root/'images'/'highlights'
+          names=('arabic-space-weather-review','arab-union-solar-lecture',
+                 'scostep-presto-2025','scostep-course-2026','arab-space-weather-forum')
+          for name in names:
+              p=images/f'{name}.webp'
+              assert p.exists() and p.stat().st_size>10000, f'Image missing or empty: {p}'
+              header=p.read_bytes()[:12]
+              assert header[:4]==b'RIFF' and header[8:12]==b'WEBP', f'Invalid webp: {p}'
+          for route,expected in (
+              ('research/index.html',names[2:4]),
+              ('ar/research/index.html',names[2:4]),
+              ('outreach/index.html',(names[0],names[1],names[4])),
+              ('ar/outreach/index.html',(names[0],names[1],names[4]))
+          ):
+              html=(root/route).read_text(encoding='utf-8')
+              for n in expected:
+                  assert f'/images/highlights/{n}.webp' in html, f'{route} missing image {n}'
+              assert html.count('class="ah-evidence__photo"')==len(expected),route
+              assert html.count('loading="lazy"')>=len(expected),route
+          css=(root/'assets/css/main.css').read_text(encoding='utf-8')
+          assert '.ah-evidence' in css, 'Evidence layout styles missing'
+          assert 'href="https://amr1001hamada.github.io/' in (root/'ar/index.html').read_text(encoding='utf-8')
+          print('PASS: five real screenshots, four matching pages, lazy-load images and styles')
+          PY
+
       - name: Validate one collage in both languages
         shell: bash
         run: |
@@ -146,10 +177,15 @@ jobs:
           # The gallery has two nesting depths; use the branch's actual local CSS/images for screenshots.
           sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#href="./images/#href="../images/#g; s#src="./images/#src="../images/#g; s#src="/images/#src="../images/#g' _site/notebook/index.html
           sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="./images/#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/notebook/index.html
+          # Preview nested research/outreach pages with relative assets.
+          for section in research outreach; do
+            sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#src="/images/#src="../images/#g; s#src="./images/#src="../images/#g' "_site/$section/index.html"
+            sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#src="/images/#src="../../images/#g; s#src="./images/#src="../../images/#g' "_site/ar/$section/index.html"
+          done
           # Screenshot-only override: wait-independent capture of pages with CSS intro animations.
           python3 - <<'PY'
           from pathlib import Path
-          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html')):
+          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html'), Path('_site/ar/research/index.html'), Path('_site/research/index.html'), Path('_site/ar/outreach/index.html'), Path('_site/outreach/index.html')):
               html = p.read_text(encoding='utf-8')
               html = html.replace('</head>', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style></head>', 1)
               p.write_text(html, encoding='utf-8')
@@ -178,6 +214,17 @@ jobs:
             test "$(stat -c%s /tmp/notebook-ar-mobile.png)" -ge 50000
             cp /tmp/notebook-ar-desktop.png preview/notebook-ar-desktop.png
             cp /tmp/notebook-ar-mobile.png preview/notebook-ar-mobile.png
+            AR_RESEARCH_URL="file://$(pwd)/_site/ar/research/index.html"
+            AR_OUTREACH_URL="file://$(pwd)/_site/ar/outreach/index.html"
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/research-evidence-desktop.png --window-size=1440,3300 --virtual-time-budget=5000 "$AR_RESEARCH_URL" >/tmp/chrome-ar-research.log 2>&1 || { tail -20 /tmp/chrome-ar-research.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/outreach-evidence-desktop.png --window-size=1440,3500 --virtual-time-budget=5000 "$AR_OUTREACH_URL" >/tmp/chrome-ar-outreach.log 2>&1 || { tail -20 /tmp/chrome-ar-outreach.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/outreach-evidence-mobile.png --window-size=430,3300 --force-device-scale-factor=1 --virtual-time-budget=5000 "$AR_OUTREACH_URL" >/tmp/chrome-ar-outreach-mobile.log 2>&1 || { tail -20 /tmp/chrome-ar-outreach-mobile.log; exit 1; }
+            test "$(stat -c%s /tmp/research-evidence-desktop.png)" -gt 80000
+            test "$(stat -c%s /tmp/outreach-evidence-desktop.png)" -gt 80000
+            test "$(stat -c%s /tmp/outreach-evidence-mobile.png)" -gt 45000
+            cp /tmp/research-evidence-desktop.png preview/research-evidence-desktop.png
+            cp /tmp/outreach-evidence-desktop.png preview/outreach-evidence-desktop.png
+            cp /tmp/outreach-evidence-mobile.png preview/outreach-evidence-mobile.png
           else
             echo 'Chrome unavailable; cannot create screenshots.'
             exit 1
