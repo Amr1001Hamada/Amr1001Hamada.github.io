@@ -90,6 +90,20 @@ redirect_from:
     </div>
   </section>
 
+  <section class="research-section notebook-preview" aria-labelledby="notebook-preview-title">
+    <div>
+      <h2 id="notebook-preview-title">From my notebook</h2>
+      <p>A few of my handwritten study sketches on plasma physics, magnetic fields, and space science. Drawing physical processes and geometries was one of the ways I worked through these topics.</p>
+      <a class="notebook-see-more" href="/notebook/">View the original sketches</a>
+    </div>
+    <figure>
+      <a href="/notebook/" aria-label="Open my study-notebook gallery">
+        <img src="/images/notebook/notebook-collage.webp" width="2048" height="1814" loading="lazy" alt="Collage of handwritten study sketches from plasma physics and space science notes">
+      </a>
+      <figcaption>Personal study notes, not published research figures.</figcaption>
+    </figure>
+  </section>
+
   <footer class="research-contact">
     <h2>Contact</h2>
     <p><a href="mailto:ahamada@nso.edu">ahamada@nso.edu</a> · <a href="https://orcid.org/0000-0002-8900-8011" target="_blank" rel="noopener noreferrer">ORCID</a> · <a href="https://github.com/Amr1001Hamada" target="_blank" rel="noopener noreferrer">GitHub</a></p>
