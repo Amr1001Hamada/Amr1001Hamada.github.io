@@ -1,7 +1,5 @@
 # Primary academic navigation.
 main:
-  - title: "About"
-    url: /about/
   - title: "Research"
     url: /research/
   - title: "Publications"
