@@ -64,7 +64,7 @@ Article in the **SCOSTEP/PRESTO Newsletter, Volume 43 (2025)**.
     <p><a href="https://amr1001hamada.github.io/alkusuf/" target="_blank" rel="noopener noreferrer">Explore the Al-Kusouf companion website</a></p>
   </div>
   <figure class="ah-evidence__photo">
-    <a href="https://amr1001hamada.github.io/alkusuf/" target="_blank" rel="noopener noreferrer" aria-label="Open the eclipse book companion website">
+    <a href="/images/highlights/alkusuf-companion-screenshot.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the eclipse book companion website">
       <img src="/images/highlights/alkusuf-companion-screenshot.webp" alt="Screenshot of the Arabic eclipse companion website showing the title and book-cover artwork" loading="lazy" width="950" height="2048">
     </a>
     <figcaption>Screenshot of the interactive book companion website.</figcaption>
