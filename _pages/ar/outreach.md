@@ -16,11 +16,19 @@ author_profile: false
 
 ## المنتدى العربي لعلوم الطقس الفضائي
 
-أشارك في تأسيس وتنظيم **المنتدى العربي لعلوم الطقس الفضائي**، الذي بدأ أنشطته عام **2026**. يجمع المنتدى باحثين وطلابًا مهتمين بدراسة الشمس والوسط بين الكواكب والبيئة الفضائية.
-
-عقدنا لقاءات تعريفية ونقاشات حول أولويات التعاون البحثي، منها الرصد الشمسي، والبنية التحتية العلمية، والسجلات التاريخية للشفق القطبي، والتوعية العلمية. وما يزال العمل جاريًا لتحديد المشروعات المشتركة وآليات مشاركة الأعضاء.
-
-[الموقع الإلكتروني للمنتدى](https://thearabianspace.github.io/).
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>المنتدى العربي لعلوم الطقس الفضائي</h3>
+    <p>أشارك في تأسيس المنتدى وتنظيم أنشطته منذ عام 2026. بدأنا بلقاءات بحثية عربية ومجموعات عمل، ونعمل على مشروعات للتعاون العلمي والتدريب والتوعية.</p>
+    <p><a href="https://thearabianspace.github.io/" target="_blank" rel="noopener noreferrer">زيارة موقع المنتدى</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/arab-space-weather-forum.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض الصورة بحجم أكبر">
+      <img src="/images/highlights/arab-space-weather-forum.webp" alt="المنتدى العربي لعلوم الطقس الفضائي — صورة من موقع المنتدى العربي." loading="lazy">
+    </a>
+    <figcaption>صورة من موقع المنتدى العربي.</figcaption>
+  </figure>
+</article>
 
 ## مقالات علمية
 
@@ -36,15 +44,43 @@ author_profile: false
 
 [قراءة النشرة (PDF)](https://scostep.org/wp-content/uploads/2025/04/SCOSTEP_PRESTO_Newsletter_Vol43_high_reso.pdf).
 
+## الكتابة العلمية بالعربية
+
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>من الشمس إلى الأرض: مدخل علمي مبسّط إلى الطقس الفضائي</h3>
+    <p>غلاف مراجعة عربية أعددتها للتعريف بالشمس، والرياح الشمسية، وتأثيرات الطقس الفضائي. أشارك هنا الغلاف دون تقديمها باعتبارها كتابًا منشورًا.</p>
+    
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/arabic-space-weather-review.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض الصورة بحجم أكبر">
+      <img src="/images/highlights/arabic-space-weather-review.webp" alt="من الشمس إلى الأرض: مدخل علمي مبسّط إلى الطقس الفضائي — غلاف المراجعة العربية الأولى." loading="lazy">
+    </a>
+    <figcaption>غلاف المراجعة العربية الأولى.</figcaption>
+  </figure>
+</article>
+
 ## كتاب «الكسوف»
 
 أعمل على كتاب باللغة العربية بعنوان **«الكسوف»**، يشرح الظاهرة وتاريخ رصدها والطرق الآمنة لمشاهدتها، ويتناول الكسوف الكلي المتوقع في **2 أغسطس 2027**. الكتاب **قيد الإعداد** ولم يصدر بعد.
 
 ## محاضرات عامة
 
-شاركت في محاضرات وأنشطة تعريفية بعلم الفضاء، منها محاضرة مع الاتحاد العربي لعلوم الفضاء والفلك عام **2024**، وأنشطة ليلة الباحثين في جامعة أولو.
+<article class="ah-evidence ah-evidence--rtl">
+  <div class="ah-evidence__text">
+    <h3>محاضرة عن رصد الشمس — 2024</h3>
+    <p>قدمت محاضرة باللغة العربية عن رصد الشمس، ضمن أنشطة الاتحاد العربي لعلوم الفضاء والفلك. يمكن مشاهدة التسجيل كاملًا على قناته.</p>
+    <p><a href="https://www.youtube.com/watch?v=vwZZXggJEp8" target="_blank" rel="noopener noreferrer">مشاهدة التسجيل</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/arab-union-solar-lecture.webp" target="_blank" rel="noopener noreferrer" aria-label="عرض الصورة بحجم أكبر">
+      <img src="/images/highlights/arab-union-solar-lecture.webp" alt="محاضرة عن رصد الشمس — 2024 — صورة من صفحة تسجيل المحاضرة على قناة الاتحاد." loading="lazy">
+    </a>
+    <figcaption>صورة من صفحة تسجيل المحاضرة على قناة الاتحاد.</figcaption>
+  </figure>
+</article>
 
-[تسجيل المحاضرة (2024)](https://www.youtube.com/watch?v=vwZZXggJEp8) · [محاضرات أخرى](/ar/talks/).
+شاركت أيضًا في أنشطة «ليلة الباحثين» في جامعة أولو. [محاضرات ومؤتمرات أخرى](/ar/talks/).
 
 <p class="research-page-tail"><a href="/ar/">الرئيسية</a> · <a href="mailto:ahamada@nso.edu">البريد الأكاديمي</a></p>
 </div>

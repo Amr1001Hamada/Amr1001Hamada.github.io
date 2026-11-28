@@ -37,6 +37,36 @@ Current work includes uncertainty quantification in far-side magnetograms and co
 
 [Teaching and supervision](/teaching/) · [Publications](/publications/).
 
+## Writing about the research
+
+<article class="ah-evidence">
+  <div class="ah-evidence__text">
+    <h3>Beyond Detection — 2026</h3>
+    <p>A short account of our work on inferring far-side magnetic-field maps and comparing them with spacecraft observations.</p>
+    <p><a href="https://scostep.org/wp-content/uploads/2026/10/SCOSTEP_COURSE_Newsletter_vol.49_high_reso.pdf" target="_blank" rel="noopener noreferrer">Read the newsletter (PDF)</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/scostep-course-2026.webp" target="_blank" rel="noopener noreferrer" aria-label="Open a larger view of this newsletter page">
+      <img src="/images/highlights/scostep-course-2026.webp" alt="SCOSTEP/COURSE Newsletter, Vol. 49." loading="lazy">
+    </a>
+    <figcaption>SCOSTEP/COURSE Newsletter, Vol. 49.</figcaption>
+  </figure>
+</article>
+<article class="ah-evidence">
+  <div class="ah-evidence__text">
+    <h3>Far-side active-region dataset — 2025</h3>
+    <p>An overview of the dataset combining EUV observations and helioseismic maps for solar activity studies.</p>
+    <p><a href="https://scostep.org/wp-content/uploads/2025/04/SCOSTEP_PRESTO_Newsletter_Vol43_high_reso.pdf" target="_blank" rel="noopener noreferrer">Read the newsletter (PDF)</a></p>
+  </div>
+  <figure class="ah-evidence__photo">
+    <a href="/images/highlights/scostep-presto-2025.webp" target="_blank" rel="noopener noreferrer" aria-label="Open a larger view of this newsletter page">
+      <img src="/images/highlights/scostep-presto-2025.webp" alt="SCOSTEP/PRESTO Newsletter, Vol. 43." loading="lazy">
+    </a>
+    <figcaption>SCOSTEP/PRESTO Newsletter, Vol. 43.</figcaption>
+  </figure>
+</article>
+
+
 ---
 
 For research collaborations, contact [ahamada@nso.edu](mailto:ahamada@nso.edu).

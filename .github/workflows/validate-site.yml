@@ -97,32 +97,35 @@ jobs:
           print(f'PASS: {len(pages)} Arabic pages, RTL, bilingual navigation, Markdown, CSS')
           PY
 
-      - name: Validate About pages, chronology and reciprocal links
+      - name: Validate five original research and outreach images
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
           root=Path('_site')
-          en=(root/'about'/'index.html').read_text(encoding='utf-8')
-          ar=(root/'ar'/'about'/'index.html').read_text(encoding='utf-8')
-          home=(root/'index.html').read_text(encoding='utf-8')
-          home_ar=(root/'ar'/'index.html').read_text(encoding='utf-8')
+          images=root/'images'/'highlights'
+          names=('arabic-space-weather-review','arab-union-solar-lecture',
+                 'scostep-presto-2025','scostep-course-2026','arab-space-weather-forum')
+          for name in names:
+              p=images/f'{name}.webp'
+              assert p.exists() and p.stat().st_size>10000, f'Image missing or empty: {p}'
+              header=p.read_bytes()[:12]
+              assert header[:4]==b'RIFF' and header[8:12]==b'WEBP', f'Invalid webp: {p}'
+          for route,expected in (
+              ('research/index.html',names[2:4]),
+              ('ar/research/index.html',names[2:4]),
+              ('outreach/index.html',(names[0],names[1],names[4])),
+              ('ar/outreach/index.html',(names[0],names[1],names[4]))
+          ):
+              html=(root/route).read_text(encoding='utf-8')
+              for n in expected:
+                  assert f'/images/highlights/{n}.webp' in html, f'{route} missing image {n}'
+              assert html.count('class="ah-evidence__photo"')==len(expected),route
+              assert html.count('loading="lazy"')>=len(expected),route
           css=(root/'assets/css/main.css').read_text(encoding='utf-8')
-          assert 'about-story--en' in en and 'about-story--ar' in ar
-          assert 'lang="ar"' in ar and 'dir="rtl"' in ar
-          assert 'Helwan University' in en and 'University of Oulu' in en
-          assert 'جامعة حلوان' in ar and 'جامعة أولو' in ar
-          assert 'Italy' in en and 'إيطاليا' in ar
-          assert 'Co-PI' in en and 'Co-PI' in ar
-          assert 'National Solar Observatory' in en
-          assert 'about-story-head' in en and 'about-story-head' in ar
-          assert 'href="/about/"' in home and 'href="/ar/about/"' in home_ar
-          assert 'href="https://amr1001hamada.github.io/about/"' in ar
-          assert 'English' in ar and 'العربية' in en
-          assert '.about-story' in css and '.about-story-journey' in css
-          assert 'about-story-photo' in en and 'about-story-photo' in ar
-          assert (root/'images'/'amr-hamada-portrait-2026.webp').exists()
-          print('PASS: bilingual About pages, career facts, portrait, navigation and CSS')
+          assert '.ah-evidence' in css, 'Evidence layout styles missing'
+          assert 'href="https://amr1001hamada.github.io/' in (root/'ar/index.html').read_text(encoding='utf-8')
+          print('PASS: five real screenshots, four matching pages, lazy-load images and styles')
           PY
 
       - name: Validate one collage in both languages
@@ -174,13 +177,15 @@ jobs:
           # The gallery has two nesting depths; use the branch's actual local CSS/images for screenshots.
           sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#href="./images/#href="../images/#g; s#src="./images/#src="../images/#g; s#src="/images/#src="../images/#g' _site/notebook/index.html
           sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="./images/#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/notebook/index.html
-          # About-page screenshots use locally compiled branch styles, not live production assets.
-          sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#href="./images/#href="../images/#g; s#src="./images/#src="../images/#g; s#src="/images/#src="../images/#g' _site/about/index.html
-          sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="./images/#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/about/index.html
+          # Preview nested research/outreach pages with relative assets.
+          for section in research outreach; do
+            sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#src="/images/#src="../images/#g; s#src="./images/#src="../images/#g' "_site/$section/index.html"
+            sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#src="/images/#src="../../images/#g; s#src="./images/#src="../../images/#g' "_site/ar/$section/index.html"
+          done
           # Screenshot-only override: wait-independent capture of pages with CSS intro animations.
           python3 - <<'PY'
           from pathlib import Path
-          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html'), Path('_site/about/index.html'), Path('_site/ar/about/index.html')):
+          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html'), Path('_site/ar/research/index.html'), Path('_site/research/index.html'), Path('_site/ar/outreach/index.html'), Path('_site/outreach/index.html')):
               html = p.read_text(encoding='utf-8')
               html = html.replace('</head>', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style></head>', 1)
               p.write_text(html, encoding='utf-8')
@@ -209,17 +214,17 @@ jobs:
             test "$(stat -c%s /tmp/notebook-ar-mobile.png)" -ge 50000
             cp /tmp/notebook-ar-desktop.png preview/notebook-ar-desktop.png
             cp /tmp/notebook-ar-mobile.png preview/notebook-ar-mobile.png
-            EN_ABOUT_URL="file://$(pwd)/_site/about/index.html"
-            AR_ABOUT_URL="file://$(pwd)/_site/ar/about/index.html"
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/about-en-desktop.png --window-size=1440,2200 --virtual-time-budget=5000 "$EN_ABOUT_URL" >/tmp/chrome-about-en.log 2>&1 || { tail -20 /tmp/chrome-about-en.log; exit 1; }
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/about-ar-desktop.png --window-size=1440,2400 --virtual-time-budget=5000 "$AR_ABOUT_URL" >/tmp/chrome-about-ar.log 2>&1 || { tail -20 /tmp/chrome-about-ar.log; exit 1; }
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/about-ar-mobile.png --window-size=430,2600 --force-device-scale-factor=1 --virtual-time-budget=5000 "$AR_ABOUT_URL" >/tmp/chrome-about-mobile.log 2>&1 || { tail -20 /tmp/chrome-about-mobile.log; exit 1; }
-            test "$(stat -c%s /tmp/about-en-desktop.png)" -ge 40000
-            test "$(stat -c%s /tmp/about-ar-desktop.png)" -ge 40000
-            test "$(stat -c%s /tmp/about-ar-mobile.png)" -ge 30000
-            cp /tmp/about-en-desktop.png preview/about-en-desktop.png
-            cp /tmp/about-ar-desktop.png preview/about-ar-desktop.png
-            cp /tmp/about-ar-mobile.png preview/about-ar-mobile.png
+            AR_RESEARCH_URL="file://$(pwd)/_site/ar/research/index.html"
+            AR_OUTREACH_URL="file://$(pwd)/_site/ar/outreach/index.html"
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/research-evidence-desktop.png --window-size=1440,3300 --virtual-time-budget=5000 "$AR_RESEARCH_URL" >/tmp/chrome-ar-research.log 2>&1 || { tail -20 /tmp/chrome-ar-research.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/outreach-evidence-desktop.png --window-size=1440,3500 --virtual-time-budget=5000 "$AR_OUTREACH_URL" >/tmp/chrome-ar-outreach.log 2>&1 || { tail -20 /tmp/chrome-ar-outreach.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/outreach-evidence-mobile.png --window-size=430,3300 --force-device-scale-factor=1 --virtual-time-budget=5000 "$AR_OUTREACH_URL" >/tmp/chrome-ar-outreach-mobile.log 2>&1 || { tail -20 /tmp/chrome-ar-outreach-mobile.log; exit 1; }
+            test "$(stat -c%s /tmp/research-evidence-desktop.png)" -gt 80000
+            test "$(stat -c%s /tmp/outreach-evidence-desktop.png)" -gt 80000
+            test "$(stat -c%s /tmp/outreach-evidence-mobile.png)" -gt 45000
+            cp /tmp/research-evidence-desktop.png preview/research-evidence-desktop.png
+            cp /tmp/outreach-evidence-desktop.png preview/outreach-evidence-desktop.png
+            cp /tmp/outreach-evidence-mobile.png preview/outreach-evidence-mobile.png
           else
             echo 'Chrome unavailable; cannot create screenshots.'
             exit 1

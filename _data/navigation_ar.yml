@@ -1,7 +1,5 @@
 # Keep the main navigation short; other pages remain linked from content.
 main:
-  - title: "نبذة عني"
-    url: /ar/about/
   - title: "الأبحاث"
     url: /ar/research/
   - title: "المنشورات"

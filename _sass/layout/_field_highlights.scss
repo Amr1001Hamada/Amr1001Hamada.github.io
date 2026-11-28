@@ -1,0 +1,49 @@
+/* Authentic research and outreach screenshots, displayed as supporting documentation. */
+.ah-evidence {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(160px,26vw,225px);
+  align-items:start;
+  gap:clamp(1.1rem,3vw,2rem);
+  padding:1.1rem 0;
+  margin:1.2rem 0 1.7rem;
+  border-top:1px solid #e1e7e7;
+}
+.ah-evidence__text {min-width:0;}
+.ah-evidence__text h3 {font-size:1.03rem;line-height:1.65;margin:.15rem 0 .65rem;}
+.ah-evidence__text p {line-height:1.87;font-size:.96rem;margin:0 0 .65rem;}
+.ah-evidence__text a {text-underline-offset:3px;color:#1e6077;}
+.ah-evidence__photo {margin:0;min-width:0;}
+.ah-evidence__photo a {
+  display:block;
+  border:1px solid #dee4e5;
+  background:#fff;
+  border-radius:2px;
+  overflow:hidden;
+}
+.ah-evidence__photo img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  background:#fff;
+}
+.ah-evidence__photo figcaption {
+  color:#667780;
+  font-size:.73rem;
+  line-height:1.75;
+  margin:.5rem 0 0;
+}
+.ah-evidence__photo a:hover {border-color:#90afb8;}
+.ah-evidence__photo a:focus-visible {outline:2px solid #22617a;outline-offset:4px;}
+.ah-evidence--rtl {direction:rtl;text-align:right;}
+.ah-evidence--rtl .ah-evidence__text h3 {font-family:"Noto Sans Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;}
+@media(max-width:620px){
+  .ah-evidence {grid-template-columns:minmax(0,1fr) 124px;gap:.8rem;}
+  .ah-evidence__text h3 {font-size:.96rem;}
+  .ah-evidence__text p {font-size:.86rem;}
+  .ah-evidence__photo figcaption {font-size:.68rem;}
+}
+@media(max-width:380px){
+  .ah-evidence {grid-template-columns:1fr;}
+  .ah-evidence__photo {max-width:190px;}
+}
