@@ -176,7 +176,7 @@ jobs:
           sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="./images/#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/notebook/index.html
           # About-page screenshots use locally compiled branch styles, not live production assets.
           sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#href="./images/#href="../images/#g; s#src="./images/#src="../images/#g; s#src="/images/#src="../images/#g' _site/about/index.html
-          sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/about/index.html
+          sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#href="./images/#href="../../images/#g; s#src="./images/#src="../../images/#g; s#src="/images/#src="../../images/#g' _site/ar/about/index.html
           # Screenshot-only override: wait-independent capture of pages with CSS intro animations.
           python3 - <<'PY'
           from pathlib import Path
