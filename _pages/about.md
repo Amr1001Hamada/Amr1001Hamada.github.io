@@ -1,8 +1,8 @@
 ---
 layout: splash
 permalink: /
-title: "Amr Hamada | Solar Physics"
-excerpt: "Amr Hamada is an Associate Research Scientist at the National Solar Observatory studying solar far-side activity, helioseismology, magnetic-field reconstruction, and observational datasets."
+title: "Dr. Amr Hamada | Solar Physics"
+excerpt: "Dr. Amr Hamada is an Associate Research Scientist at the National Solar Observatory studying solar far-side activity, helioseismology, magnetic-field reconstruction, and observational datasets."
 author_profile: false
 redirect_from:
   - /about/
@@ -13,7 +13,7 @@ redirect_from:
   <header class="research-mast">
     <div class="research-intro">
       <p class="research-affiliation">National Solar Observatory · Boulder, Colorado</p>
-      <h1>Amr Hamada</h1>
+      <h1>Dr. Amr Hamada</h1>
       <p class="research-position">Associate Research Scientist</p>
       <p>I study solar activity, with a particular focus on active regions on the far side of the Sun. Much of my work uses helioseismic measurements and spacecraft observations to identify these regions and investigate their magnetic properties.</p>
       <p>My research includes automated active-region detection, estimating far-side magnetic-field distributions and polarities, and comparing inferred maps with independent observations. Understanding the uncertainties and limits of those inferences is a central part of the work.</p>
@@ -25,8 +25,8 @@ redirect_from:
       </nav>
     </div>
     <figure class="research-portrait">
-      <img src="/images/amr-hamada-portrait-2026.webp" width="260" height="260" alt="Portrait of Amr Hamada" fetchpriority="high">
-      <figcaption>Amr Hamada · National Solar Observatory</figcaption>
+      <img src="/images/amr-hamada-portrait-2026.webp" width="260" height="260" alt="Portrait of Dr. Amr Hamada" fetchpriority="high">
+      <figcaption>Dr. Amr Hamada · National Solar Observatory</figcaption>
     </figure>
   </header>
 
