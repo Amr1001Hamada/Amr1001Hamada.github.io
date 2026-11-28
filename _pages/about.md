@@ -93,14 +93,14 @@ redirect_from:
   <section class="research-section notebook-preview" aria-labelledby="notebook-preview-title">
     <div>
       <h2 id="notebook-preview-title">From my notebook</h2>
-      <p>A few of my handwritten study sketches on plasma physics, magnetic fields, and space science. Drawing physical processes and geometries was one of the ways I worked through these topics.</p>
-      <a class="notebook-see-more" href="/notebook/">View the original sketches</a>
+      <p>Some sketches from my old plasma and space physics notes. Drawing helped me make sense of things before working through the equations.</p>
+      <a class="notebook-see-more" href="/notebook/">See the full collage</a>
     </div>
     <figure>
-      <a href="/notebook/" aria-label="Open my study-notebook gallery">
+      <a href="/notebook/" aria-label="Open my notebook collage">
         <img src="/images/notebook/notebook-collage.webp" width="2048" height="1814" loading="lazy" alt="Collage of handwritten study sketches from plasma physics and space science notes">
       </a>
-      <figcaption>Personal study notes, not published research figures.</figcaption>
+      <figcaption>From my old study notes.</figcaption>
     </figure>
   </section>
 
