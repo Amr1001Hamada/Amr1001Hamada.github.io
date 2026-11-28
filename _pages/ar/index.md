@@ -90,16 +90,11 @@ author_profile: false
   </section>
 
   <section class="research-section notebook-preview notebook-preview--ar" aria-labelledby="ar-notebook-preview-title">
-    <div>
-      <h2 id="ar-notebook-preview-title">من دفتر ملاحظاتي</h2>
-      <p>دي شوية رسومات من نوتس قديمة كنت بكتبها وأنا بذاكر فيزياء البلازما وعلوم الفضاء. الرسم كان بيساعدني أفهم الفكرة قبل المعادلات.</p>
-      <a class="notebook-see-more" href="/ar/notebook/">شوف الصورة المجمّعة</a>
-    </div>
+    <div><h2 id="ar-notebook-preview-title">من دفتر ملاحظاتي</h2></div>
     <figure>
-      <a href="/ar/notebook/" aria-label="فتح الصورة المجمّعة من ملاحظاتي">
-        <img src="/images/notebook/notebook-collage.webp" width="2048" height="1814" loading="lazy" alt="صورة مجمعة لرسومات يدوية من ملاحظات دراسة فيزياء البلازما وعلوم الفضاء">
+      <a href="/ar/notebook/" aria-label="عرض الصورة المجمّعة من دفتر ملاحظاتي">
+        <img src="/images/notebook/notebook-collage.webp" width="2048" height="1814" loading="lazy" alt="رسومات بخط اليد من ملاحظاتي في فيزياء البلازما وعلوم الفضاء">
       </a>
-      <figcaption>من نوتس الدراسة القديمة.</figcaption>
     </figure>
   </section>
 
