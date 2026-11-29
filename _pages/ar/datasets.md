@@ -50,7 +50,7 @@ author_profile: false
     
     <p class="dataset-row__links"><a href="https://doi.org/10.7910/DVN/8ZKY8Z" target="_blank" rel="noopener noreferrer">Harvard Dataverse — DOI: 10.7910/DVN/8ZKY8Z</a></p>
   </div>
-  <figure class="dataset-visual">
+  <figure class="dataset-visual dataset-visual--farside">
     <a href="/images/highlights/scostep-presto-2025.webp" target="_blank" rel="noopener noreferrer" aria-label="فتح الصورة بحجم أكبر: بيانات المناطق النشطة في الجانب البعيد — 2024">
       <img src="/images/highlights/scostep-presto-2025.webp" alt="صفحة من مقالة SCOSTEP تظهر مقارنة خرائط EUV وGONG للمناطق النشطة على جانبي الشمس" loading="lazy" decoding="async">
     </a>
