@@ -275,6 +275,9 @@ jobs:
           for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html'), Path('_site/ar/research/index.html'), Path('_site/research/index.html'), Path('_site/ar/outreach/index.html'), Path('_site/outreach/index.html'), Path('_site/datasets/index.html'), Path('_site/ar/datasets/index.html')):
               html = p.read_text(encoding='utf-8')
               html = html.replace('</head>', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style></head>', 1)
+              # For full-page CI screenshots only, eagerly load images below the fold.
+              if 'datasets' in str(p):
+                  html = html.replace('loading="lazy"', 'loading="eager"')
               p.write_text(html, encoding='utf-8')
           PY
           if command -v google-chrome >/dev/null 2>&1; then
@@ -314,9 +317,9 @@ jobs:
             cp /tmp/outreach-evidence-mobile.png preview/outreach-evidence-mobile.png
             AR_DATASETS_URL="file://$(pwd)/_site/ar/datasets/index.html"
             EN_DATASETS_URL="file://$(pwd)/_site/datasets/index.html"
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-ar-desktop.png --window-size=1440,4600 --virtual-time-budget=5000 "$AR_DATASETS_URL" >/tmp/chrome-datasets-ar.log 2>&1 || { tail -20 /tmp/chrome-datasets-ar.log; exit 1; }
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-ar-mobile.png --window-size=430,5100 --force-device-scale-factor=1 --virtual-time-budget=5000 "$AR_DATASETS_URL" >/tmp/chrome-datasets-ar-mobile.log 2>&1 || { tail -20 /tmp/chrome-datasets-ar-mobile.log; exit 1; }
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-en-desktop.png --window-size=1440,4600 --virtual-time-budget=5000 "$EN_DATASETS_URL" >/tmp/chrome-datasets-en.log 2>&1 || { tail -20 /tmp/chrome-datasets-en.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-ar-desktop.png --window-size=1440,4600 --virtual-time-budget=9000 "$AR_DATASETS_URL" >/tmp/chrome-datasets-ar.log 2>&1 || { tail -20 /tmp/chrome-datasets-ar.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-ar-mobile.png --window-size=430,5100 --force-device-scale-factor=1 --virtual-time-budget=9000 "$AR_DATASETS_URL" >/tmp/chrome-datasets-ar-mobile.log 2>&1 || { tail -20 /tmp/chrome-datasets-ar-mobile.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-en-desktop.png --window-size=1440,4600 --virtual-time-budget=9000 "$EN_DATASETS_URL" >/tmp/chrome-datasets-en.log 2>&1 || { tail -20 /tmp/chrome-datasets-en.log; exit 1; }
             test "$(stat -c%s /tmp/datasets-ar-desktop.png)" -ge 50000
             test "$(stat -c%s /tmp/datasets-ar-mobile.png)" -ge 35000
             test "$(stat -c%s /tmp/datasets-en-desktop.png)" -ge 50000
