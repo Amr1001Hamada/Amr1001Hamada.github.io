@@ -48,18 +48,69 @@ redirect_from:
         <figcaption>Inferred maps compared with spacecraft observations. <a href="https://doi.org/10.1038/s41598-026-42917-x" target="_blank" rel="noopener noreferrer">Hamada et al. (2026), Fig. 9</a> · CC BY 4.0.</figcaption>
       </figure>
     </article>
-    <div class="research-notes">
-      <article>
-        <h3>FASTARR: automated active-region detection</h3>
-        <p>I developed FASTARR to identify candidate far-side active regions in helioseismic maps using deep learning. The method appeared in <i>ApJS</i> in 2025, together with a related research dataset.</p>
-        <a href="https://doi.org/10.3847/1538-4365/add893" target="_blank" rel="noopener noreferrer">Paper</a> · <a href="https://doi.org/10.7910/DVN/HSRJM4" target="_blank" rel="noopener noreferrer">Data</a>
+    <div class="research-projects" aria-label="Selected research projects">
+      <article class="research-project">
+        <div class="research-project-copy">
+          <p class="research-meta">ApJS · 2025</p>
+          <h3>FASTARR — automated far-side active-region detection</h3>
+          <p>I developed FASTARR to identify active regions on the Sun's far side using helioseismic phase-shift maps and machine learning. The figure shows its training and testing workflow.</p>
+          <p class="research-project-links"><a href="https://doi.org/10.3847/1538-4365/add893" target="_blank" rel="noopener noreferrer">Research paper</a> · <a href="https://doi.org/10.7910/DVN/HSRJM4" target="_blank" rel="noopener noreferrer">FASTARR dataset</a></p>
+        </div>
+        <div class="research-project-gallery research-project-gallery--single">
+          <figure class="research-project-image ">
+          <a href="/images/research/fastarr-workflow.webp" target="_blank" rel="noopener noreferrer" aria-label="FASTARR training and testing scheme using GONG seismic maps and active-region masks — عرض بحجم أكبر">
+            <img src="/images/research/fastarr-workflow.webp" width="1700" height="1001" loading="lazy" alt="FASTARR training and testing scheme using GONG seismic maps and active-region masks">
+          </a>
+          <figcaption>FASTARR workflow from the published study.</figcaption>
+        </figure>
+        </div>
       </article>
-      <article>
-        <h3>EUV synoptic maps and coronal holes</h3>
-        <p>I also work on homogeneous solar maps using SDO/AIA and SOHO/EIT observations, and on coronal-hole identification and its relationship to the solar wind. Current work includes an expanded AIA map archive and uncertainty products.</p>
-        <a href="/datasets/">Datasets</a>
+      <article class="research-project">
+        <div class="research-project-copy">
+          <p class="research-meta">Solar Physics · 2020</p>
+          <h3>Homogeneous solar EUV synoptic maps</h3>
+          <p>We built a homogeneous series of EUV synoptic maps from SOHO/EIT and SDO/AIA observations, supporting long-term studies of the corona and coronal holes. These images show the Oulu archive and the method used to assemble synoptic maps.</p>
+          <p class="research-project-links"><a href="https://link.springer.com/article/10.1007/s11207-019-1563-y" target="_blank" rel="noopener noreferrer">Research paper</a> · <a href="http://satdat.oulu.fi/solar_data/" target="_blank" rel="noopener noreferrer">University of Oulu dataset</a></p>
+        </div>
+        <div class="research-project-gallery research-project-gallery--pair">
+          <figure class="research-project-image ">
+          <a href="/images/research/oulu-solar-archive.webp" target="_blank" rel="noopener noreferrer" aria-label="University of Oulu website for EUV and coronal-hole synoptic maps — عرض بحجم أكبر">
+            <img src="/images/research/oulu-solar-archive.webp" width="950" height="1312" loading="lazy" alt="University of Oulu website for EUV and coronal-hole synoptic maps">
+          </a>
+          <figcaption>University of Oulu solar data archive.</figcaption>
+        </figure>
+          <figure class="research-project-image ">
+          <a href="/images/research/homogeneous-euv-synoptic-maps.webp" target="_blank" rel="noopener noreferrer" aria-label="Published figure showing the meridional-strip method and an SDO/AIA EUV synoptic map for Carrington rotation 2098 — عرض بحجم أكبر">
+            <img src="/images/research/homogeneous-euv-synoptic-maps.webp" width="1700" height="1492" loading="lazy" alt="Published figure showing the meridional-strip method and an SDO/AIA EUV synoptic map for Carrington rotation 2098">
+          </a>
+          <figcaption>Figure from Hamada et al. (2020).</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="research-project">
+        <div class="research-project-copy">
+          <p class="research-meta">Work in progress</p>
+          <h3>Expanded SDO/AIA synoptic archive</h3>
+          <p>I am developing a new nine-wavelength EUV/UV archive with uncertainty products and additional scientific analyses. The project website shows examples, but the full dataset release and validation remain in progress.</p>
+          <p class="research-project-links"><a href="https://sdo-aia-synoptic.github.io/" target="_blank" rel="noopener noreferrer">Project website</a> · <a href="/datasets/">Datasets</a></p>
+        </div>
+        <div class="research-project-gallery research-project-gallery--pair research-project-gallery--inprogress">
+          <figure class="research-project-image ">
+          <a href="/images/research/sdo-aia-archive-website.webp" target="_blank" rel="noopener noreferrer" aria-label="SDO/AIA Synoptic Archive website overview showing the ongoing multiwavelength project — عرض بحجم أكبر">
+            <img src="/images/research/sdo-aia-archive-website.webp" width="950" height="1393" loading="lazy" alt="SDO/AIA Synoptic Archive website overview showing the ongoing multiwavelength project">
+          </a>
+          <figcaption>Preview of the project website.</figcaption>
+        </figure>
+          <figure class="research-project-image ">
+          <a href="/images/research/sdo-aia-multichannel-dem.webp" target="_blank" rel="noopener noreferrer" aria-label="Multichannel SDO/AIA maps and preliminary differential emission measure analysis plots — عرض بحجم أكبر">
+            <img src="/images/research/sdo-aia-multichannel-dem.webp" width="1700" height="853" loading="lazy" alt="Multichannel SDO/AIA maps and preliminary differential emission measure analysis plots">
+          </a>
+          <figcaption>Preliminary maps and analyses; work in progress.</figcaption>
+        </figure>
+        </div>
       </article>
     </div>
+
   </section>
 
   <section class="research-section research-publications" aria-labelledby="selected-publications">
