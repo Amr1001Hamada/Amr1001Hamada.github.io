@@ -97,6 +97,39 @@ jobs:
           print(f'PASS: {len(pages)} Arabic pages, RTL, bilingual navigation, Markdown, CSS')
           PY
 
+      - name: Validate five research images and three project links
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('_site')
+          figures=('fastarr-workflow','oulu-solar-archive','homogeneous-euv-synoptic-maps',
+                   'sdo-aia-archive-website','sdo-aia-multichannel-dem')
+          for name in figures:
+              p=root/'images'/'research'/f'{name}.webp'
+              assert p.is_file() and p.stat().st_size>30000, f'Image missing: {p}'
+              b=p.read_bytes()[:12]
+              assert b[:4]==b'RIFF' and b[8:12]==b'WEBP', f'Invalid image {p}'
+          for page in ('index.html','ar/index.html'):
+              html=(root/page).read_text(encoding='utf-8')
+              assert html.count('class="research-project"')==3, page
+              for img in figures:
+                  assert f'/images/research/{img}.webp' in html, f'{page}: {img} absent'
+              for link in ('http://satdat.oulu.fi/solar_data/',
+                           'https://link.springer.com/article/10.1007/s11207-019-1563-y',
+                           'https://sdo-aia-synoptic.github.io/',
+                           'https://doi.org/10.3847/1538-4365/add893'):
+                  assert link in html, f'{page}: link {link} missing'
+              assert html.count('class="research-project-image ') == 0 or 'research-project-image' in html
+              assert html.count('loading="lazy"')>=6
+          for page in ('datasets/index.html','ar/datasets/index.html'):
+              html=(root/page).read_text(encoding='utf-8')
+              assert 'https://sdo-aia-synoptic.github.io/' in html
+          css=(root/'assets/css/main.css').read_text(encoding='utf-8')
+          assert '.research-project-gallery' in css and '.research-projects' in css
+          print('PASS: five WebP images, three research projects, original links, both languages')
+          PY
+
       - name: Validate original research, space-weather book and eclipse companion images
         shell: bash
         run: |
@@ -200,8 +233,8 @@ jobs:
           PY
           if command -v google-chrome >/dev/null 2>&1; then
             FILE_URL="file://$(pwd)/_site/index.html"
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/academic-desktop.png --window-size=1440,3400 --virtual-time-budget=5000 "$FILE_URL" >/tmp/chrome-desktop.log 2>&1 || { cat /tmp/chrome-desktop.log | tail -20; exit 1; }
-            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/academic-mobile.png --window-size=430,2600 --force-device-scale-factor=1 --virtual-time-budget=5000 "$FILE_URL" >/tmp/chrome-mobile.log 2>&1 || { cat /tmp/chrome-mobile.log | tail -20; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/academic-desktop.png --window-size=1440,4900 --virtual-time-budget=5000 "$FILE_URL" >/tmp/chrome-desktop.log 2>&1 || { cat /tmp/chrome-desktop.log | tail -20; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/academic-mobile.png --window-size=430,4600 --force-device-scale-factor=1 --virtual-time-budget=5000 "$FILE_URL" >/tmp/chrome-mobile.log 2>&1 || { cat /tmp/chrome-mobile.log | tail -20; exit 1; }
             test -s /tmp/academic-desktop.png
             test -s /tmp/academic-mobile.png
             test "$(stat -c%s /tmp/academic-mobile.png)" -ge 60000 || { echo 'Mobile preview appears blank'; exit 1; }

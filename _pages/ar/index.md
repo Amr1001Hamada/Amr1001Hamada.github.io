@@ -47,18 +47,69 @@ author_profile: false
         <figcaption>مقارنة الخرائط المستنتجة بالرصد الفضائي. <a href="https://doi.org/10.1038/s41598-026-42917-x" target="_blank" rel="noopener noreferrer">Hamada et al. (2026), Fig. 9</a> · <span dir="ltr">CC BY 4.0</span>.</figcaption>
       </figure>
     </article>
-    <div class="research-notes">
-      <article>
-        <h3><bdi>FASTARR</bdi> والكشف الآلي عن المناطق النشطة</h3>
-        <p>طوّرتُ نموذج <bdi>FASTARR</bdi> لتحديد المناطق النشطة المحتملة في خرائط الجانب البعيد باستخدام التعلّم العميق. نُشرت المنهجية في <i>ApJS</i> عام 2025، مع مجموعة بيانات مرتبطة بها.</p>
-        <a href="https://doi.org/10.3847/1538-4365/add893" target="_blank" rel="noopener noreferrer">البحث</a> · <a href="https://doi.org/10.7910/DVN/HSRJM4" target="_blank" rel="noopener noreferrer">البيانات</a>
+    <div class="research-projects" aria-label="أبحاث ومشروعات مختارة">
+      <article class="research-project">
+        <div class="research-project-copy">
+          <p class="research-meta" lang="en" dir="ltr">ApJS · 2025</p>
+          <h3><bdi>FASTARR</bdi> — الكشف الآلي عن المناطق النشطة</h3>
+          <p>طوّرتُ نموذج <bdi>FASTARR</bdi> للكشف عن المناطق النشطة في الجانب البعيد من الشمس باستخدام خرائط انزياح الطور الزلزالي وتعلّم الآلة. الرسم يوضح طريقة التدريب والاختبار.</p>
+          <p class="research-project-links"><a href="https://doi.org/10.3847/1538-4365/add893" target="_blank" rel="noopener noreferrer">الورقة العلمية</a> · <a href="https://doi.org/10.7910/DVN/HSRJM4" target="_blank" rel="noopener noreferrer">بيانات FASTARR</a></p>
+        </div>
+        <div class="research-project-gallery research-project-gallery--single">
+        <figure class="research-project-image ">
+          <a href="/images/research/fastarr-workflow.webp" target="_blank" rel="noopener noreferrer" aria-label="مخطط تدريب واختبار نموذج FASTARR باستخدام خرائط GONG الزلزالية وأقنعة المناطق النشطة — عرض بحجم أكبر">
+            <img src="/images/research/fastarr-workflow.webp" width="1700" height="1001" loading="lazy" alt="مخطط تدريب واختبار نموذج FASTARR باستخدام خرائط GONG الزلزالية وأقنعة المناطق النشطة">
+          </a>
+          <figcaption>مخطط عمل FASTARR من الدراسة المنشورة.</figcaption>
+        </figure>
+        </div>
       </article>
-      <article>
-        <h3>خرائط الأشعة فوق البنفسجية والثقوب الإكليلية</h3>
-        <p>يشمل عملي أيضًا إعداد خرائط شمسية متجانسة من أرصاد <bdi>SDO/AIA</bdi> و<bdi>SOHO/EIT</bdi>، ودراسة الثقوب الإكليلية وعلاقتها بالرياح الشمسية. أعمل حاليًا على توسيع أرشيف خرائط <bdi>AIA</bdi> وتوصيف عدم اليقين في منتجاته.</p>
-        <a href="/ar/datasets/">مجموعات البيانات</a>
+      <article class="research-project">
+        <div class="research-project-copy">
+          <p class="research-meta" lang="en" dir="ltr">Solar Physics · 2020</p>
+          <h3>خرائط الشمس المتجانسة بالأشعة فوق البنفسجية</h3>
+          <p>أعددنا خرائط شمولية متجانسة من أرصاد <bdi>SOHO/EIT</bdi> و<bdi>SDO/AIA</bdi> لدراسة الإكليل والثقوب الإكليلية على مدى سنوات طويلة. الصورتان من صفحة الأرشيف ومن الشكل الذي يشرح تجميع الخرائط في الورقة العلمية.</p>
+          <p class="research-project-links"><a href="https://link.springer.com/article/10.1007/s11207-019-1563-y" target="_blank" rel="noopener noreferrer">الورقة العلمية</a> · <a href="http://satdat.oulu.fi/solar_data/" target="_blank" rel="noopener noreferrer">أرشيف جامعة أولو</a></p>
+        </div>
+        <div class="research-project-gallery research-project-gallery--pair">
+          <figure class="research-project-image ">
+          <a href="/images/research/oulu-solar-archive.webp" target="_blank" rel="noopener noreferrer" aria-label="صفحة أرشيف جامعة أولو لخرائط EUV والثقوب الإكليلية — عرض بحجم أكبر">
+            <img src="/images/research/oulu-solar-archive.webp" width="950" height="1312" loading="lazy" alt="صفحة أرشيف جامعة أولو لخرائط EUV والثقوب الإكليلية">
+          </a>
+          <figcaption>صفحة أرشيف جامعة أولو.</figcaption>
+        </figure>
+          <figure class="research-project-image ">
+          <a href="/images/research/homogeneous-euv-synoptic-maps.webp" target="_blank" rel="noopener noreferrer" aria-label="رسم يوضح تجميع الشرائح الطولية لبناء خرائط SDO/AIA الشمولية لدورة كارينغتون 2098 — عرض بحجم أكبر">
+            <img src="/images/research/homogeneous-euv-synoptic-maps.webp" width="1700" height="1492" loading="lazy" alt="رسم يوضح تجميع الشرائح الطولية لبناء خرائط SDO/AIA الشمولية لدورة كارينغتون 2098">
+          </a>
+          <figcaption>رسم من بحث <span lang='en' dir='ltr'>Hamada et al. (2020)</span>.</figcaption>
+        </figure>
+        </div>
+      </article>
+      <article class="research-project">
+        <div class="research-project-copy">
+          <p class="research-meta" lang="en" dir="ltr">Work in progress</p>
+          <h3>أرشيف جديد لخرائط <bdi>SDO/AIA</bdi></h3>
+          <p>أطوّر أرشيفًا جديدًا لخرائط الأشعة فوق البنفسجية الشمسية عبر تسعة نطاقات رصدية، مع منتجات لتقدير عدم اليقين وتحليلات علمية إضافية. الموقع يعرض نماذج من العمل، لكن مجموعات البيانات الكاملة لا تزال قيد التحضير والتحقق.</p>
+          <p class="research-project-links"><a href="https://sdo-aia-synoptic.github.io/" target="_blank" rel="noopener noreferrer">موقع المشروع الجاري تطويره</a> · <a href="/ar/datasets/">مجموعات البيانات</a></p>
+        </div>
+        <div class="research-project-gallery research-project-gallery--pair research-project-gallery--inprogress">
+          <figure class="research-project-image ">
+          <a href="/images/research/sdo-aia-archive-website.webp" target="_blank" rel="noopener noreferrer" aria-label="صورة من موقع SDO/AIA Synoptic Archive وتعرض بيانات المشروع قيد التطوير — عرض بحجم أكبر">
+            <img src="/images/research/sdo-aia-archive-website.webp" width="950" height="1393" loading="lazy" alt="صورة من موقع SDO/AIA Synoptic Archive وتعرض بيانات المشروع قيد التطوير">
+          </a>
+          <figcaption>صفحة الأرشيف الجديد.</figcaption>
+        </figure>
+          <figure class="research-project-image ">
+          <a href="/images/research/sdo-aia-multichannel-dem.webp" target="_blank" rel="noopener noreferrer" aria-label="خرائط SDO/AIA متعددة الأطوال الموجية مع أمثلة لتحليل DEM الحراري قيد البحث — عرض بحجم أكبر">
+            <img src="/images/research/sdo-aia-multichannel-dem.webp" width="1700" height="853" loading="lazy" alt="خرائط SDO/AIA متعددة الأطوال الموجية مع أمثلة لتحليل DEM الحراري قيد البحث">
+          </a>
+          <figcaption>خرائط وتحليلات أولية من العمل الجاري.</figcaption>
+        </figure>
+        </div>
       </article>
     </div>
+
   </section>
 
   <section class="research-section research-publications" aria-labelledby="ar-pubs">

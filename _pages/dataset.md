@@ -17,6 +17,8 @@ Below is a curated list of datasets that I have developed or contributed to, cov
 
 A long-term homogenized EUV synoptic dataset combining SOHO/EIT and SDO/AIA observations, suitable for coronal structure studies, machine learning, and space weather research.
 
+[Research article: *Solar Physics* (2020)](https://link.springer.com/article/10.1007/s11207-019-1563-y).
+
 ---
 
 ## **2) Coronal Hole (CH) Synoptic Maps Dataset**
@@ -62,3 +64,11 @@ Dataset accompanying the deep learning model for predicting high-speed solar win
 
 ---
 
+
+---
+
+## **6) Expanded SDO/AIA EUV/UV Synoptic Archive — In Progress**
+
+I am developing a nine-wavelength synoptic-map archive with uncertainty estimates and supporting analysis products. The project website includes examples and documentation. **The full dataset release is still in preparation and validation.**
+
+[Explore the in-progress SDO/AIA Synoptic Archive](https://sdo-aia-synoptic.github.io/).
