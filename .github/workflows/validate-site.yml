@@ -130,6 +130,49 @@ jobs:
           print('PASS: five WebP images, three research projects, original links, both languages')
           PY
 
+      - name: Validate six dataset pictures, metadata and layout in both languages
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root=Path('_site')
+          required=(
+            '/images/research/homogeneous-euv-synoptic-maps.webp',
+            'raw.githubusercontent.com/Amr1001Hamada/CHMAP/master/mkdocs/docs/img/chd/EUV_CHD_20110411.png',
+            '/images/highlights/scostep-presto-2025.webp',
+            '/images/research/fastarr-workflow.webp',
+            'raw.githubusercontent.com/Amr1001Hamada/HSS-SpeedNet-Model/main/Image_processes.png',
+            '/images/research/sdo-aia-multichannel-dem.webp',
+          )
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.entries=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='img': self.entries.append(dict(attrs))
+          for route in ('datasets/index.html','ar/datasets/index.html'):
+              html=(root/route).read_text(encoding='utf-8')
+              assert html.count('class="dataset-row"')==6, f'Section count wrong: {route}'
+              assert html.count('class="dataset-visual"')==6, f'Picture count wrong: {route}'
+              for src in required:
+                  assert src in html, f'{route} lacks {src}'
+              for link in ('https://doi.org/10.7910/DVN/8ZKY8Z',
+                           'https://doi.org/10.7910/DVN/HSRJM4',
+                           'https://zenodo.org/records/14849304',
+                           'https://sdo-aia-synoptic.github.io/'):
+                  assert link in html, f'{route} missing {link}'
+              parser=Images();parser.feed(html)
+              matches=[i for i in parser.entries if 'dataset' in i.get('alt','').lower() or i.get('loading')=='lazy']
+              assert len(matches)>=6
+              assert all(i.get('alt') for i in matches)
+              assert 'not a direct' in html or 'ليس صورة' in html
+              assert 'progress' in html.lower() or 'قيد التطوير' in html
+          css=(root/'assets/css/main.css').read_text(encoding='utf-8')
+          assert '.dataset-portfolio' in css and '.dataset-visual' in css
+          print('PASS: six contextual images and stable dataset links in Arabic and English')
+          PY
+
       - name: Validate original research, space-weather book and eclipse companion images
         shell: bash
         run: |
@@ -223,10 +266,13 @@ jobs:
             sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#src="/images/#src="../images/#g; s#src="./images/#src="../images/#g' "_site/$section/index.html"
             sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#src="/images/#src="../../images/#g; s#src="./images/#src="../../images/#g' "_site/ar/$section/index.html"
           done
+          # Nested dataset pages: use this branch's local stylesheet and image files for previews.
+          sed -i 's#href="./assets/#href="../assets/#g; s#src="./assets/#src="../assets/#g; s#src="/images/#src="../images/#g; s#src="./images/#src="../images/#g' _site/datasets/index.html
+          sed -i 's#href="./assets/#href="../../assets/#g; s#src="./assets/#src="../../assets/#g; s#src="/images/#src="../../images/#g; s#src="./images/#src="../../images/#g' _site/ar/datasets/index.html
           # Screenshot-only override: wait-independent capture of pages with CSS intro animations.
           python3 - <<'PY'
           from pathlib import Path
-          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html'), Path('_site/ar/research/index.html'), Path('_site/research/index.html'), Path('_site/ar/outreach/index.html'), Path('_site/outreach/index.html')):
+          for p in (Path('_site/index.html'), Path('_site/ar/index.html'), Path('_site/ar/notebook/index.html'), Path('_site/notebook/index.html'), Path('_site/ar/research/index.html'), Path('_site/research/index.html'), Path('_site/ar/outreach/index.html'), Path('_site/outreach/index.html'), Path('_site/datasets/index.html'), Path('_site/ar/datasets/index.html')):
               html = p.read_text(encoding='utf-8')
               html = html.replace('</head>', '<style>*,*::before,*::after{animation:none!important;transition:none!important}</style></head>', 1)
               p.write_text(html, encoding='utf-8')
@@ -266,6 +312,17 @@ jobs:
             cp /tmp/research-evidence-desktop.png preview/research-evidence-desktop.png
             cp /tmp/outreach-evidence-desktop.png preview/outreach-evidence-desktop.png
             cp /tmp/outreach-evidence-mobile.png preview/outreach-evidence-mobile.png
+            AR_DATASETS_URL="file://$(pwd)/_site/ar/datasets/index.html"
+            EN_DATASETS_URL="file://$(pwd)/_site/datasets/index.html"
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-ar-desktop.png --window-size=1440,4600 --virtual-time-budget=5000 "$AR_DATASETS_URL" >/tmp/chrome-datasets-ar.log 2>&1 || { tail -20 /tmp/chrome-datasets-ar.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-ar-mobile.png --window-size=430,5100 --force-device-scale-factor=1 --virtual-time-budget=5000 "$AR_DATASETS_URL" >/tmp/chrome-datasets-ar-mobile.log 2>&1 || { tail -20 /tmp/chrome-datasets-ar-mobile.log; exit 1; }
+            timeout 70s google-chrome --headless --no-sandbox --disable-dev-shm-usage --hide-scrollbars --screenshot=/tmp/datasets-en-desktop.png --window-size=1440,4600 --virtual-time-budget=5000 "$EN_DATASETS_URL" >/tmp/chrome-datasets-en.log 2>&1 || { tail -20 /tmp/chrome-datasets-en.log; exit 1; }
+            test "$(stat -c%s /tmp/datasets-ar-desktop.png)" -ge 50000
+            test "$(stat -c%s /tmp/datasets-ar-mobile.png)" -ge 35000
+            test "$(stat -c%s /tmp/datasets-en-desktop.png)" -ge 50000
+            cp /tmp/datasets-ar-desktop.png preview/datasets-ar-desktop.png
+            cp /tmp/datasets-ar-mobile.png preview/datasets-ar-mobile.png
+            cp /tmp/datasets-en-desktop.png preview/datasets-en-desktop.png
           else
             echo 'Chrome unavailable; cannot create screenshots.'
             exit 1
