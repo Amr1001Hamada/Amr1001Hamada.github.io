@@ -90,3 +90,8 @@
   .dataset-visual img{max-height:320px;}
   .dataset-row__text p{font-size:.91rem;}
 }
+
+/* Show the scientific plots rather than the full page of small-print text;
+   the linked image still opens the entire original article page. */
+.dataset-visual--farside > a {height:235px;}
+.dataset-visual--farside img {height:100%;object-fit:cover;object-position:center bottom;}
