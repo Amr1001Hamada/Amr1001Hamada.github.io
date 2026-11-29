@@ -154,7 +154,7 @@ jobs:
           for route in ('datasets/index.html','ar/datasets/index.html'):
               html=(root/route).read_text(encoding='utf-8')
               assert html.count('class="dataset-row"')==6, f'Section count wrong: {route}'
-              assert html.count('class="dataset-visual"')==6, f'Picture count wrong: {route}'
+              assert html.count('class="dataset-visual')==6, f'Picture count wrong: {route}'
               for src in required:
                   assert src in html, f'{route} lacks {src}'
               for link in ('https://doi.org/10.7910/DVN/8ZKY8Z',
